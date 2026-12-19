@@ -35,14 +35,16 @@ static char *capture_remainder(char *buffer)
 char *get_next_line(int fd)
 {
     char *buffer;
+    char *line;
+    static char *remainder;
 
     buffer = malloc((BUFFER_SIZE + 1) * sizeof(char));
     if (buffer == NULL)
         return (NULL);
     read(fd, buffer, BUFFER_SIZE);
-    //capture_line(buffer);
-    //capture_remainder(buffer);
-    return (buffer);
+    line = capture_line(buffer);
+    remainder = capture_remainder(buffer);
+    return (line);
 }
 
 int main(){
