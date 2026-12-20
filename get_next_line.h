@@ -11,9 +11,10 @@
 #include <stdio.h>
 
 //utils
-char	*ft_strchr(const char *s, int c);
+int	ft_strchr(const char *s, int c);
+char	*ft_substr(char const *s, unsigned int start, size_t len);
 
 //get_next_line
-char *get_next_line(int fd);
+char    *get_next_line(int fd);
 
 # endif

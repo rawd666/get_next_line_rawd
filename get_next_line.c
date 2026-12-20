@@ -5,32 +5,29 @@ static char *capture_line(char *buffer)
     char *line;
     int i;
 
-    line = NULL;
-    if (ft_strchr(buffer, '\n'))
+    if (ft_strchr(buffer, '\n') == 1)
     {
         i = 0;
-        while (buffer + i != ft_strchr(buffer, '\n'))
+        while (buffer[i] != '\n')
             i++;
-        while (i >= 0)
-            line[i] = buffer[i];
+        line = ft_substr(buffer, 0, i + 1);
     }
     else
-    {
+        line = malloc((BUFFER_SIZE + 1) * sizeof(char));
         line = buffer;
-    }
     return (line);
 }
 
-static char *capture_remainder(char *buffer)
+/*static char *capture_remainder(char *buffer)
 {
     char *remainder;
 
-    if (ft_strchr(buffer, '\n'))
-        remainder = ft_strchr(buffer, '\n');
+    if (ft_strchr(buffer, '\n') == 1)
+        //remainder = ft_strchr(buffer, '\n');
     else
         remainder = NULL;
     return (remainder);
-}
+}*/
 
 char *get_next_line(int fd)
 {
@@ -42,8 +39,9 @@ char *get_next_line(int fd)
     if (buffer == NULL)
         return (NULL);
     read(fd, buffer, BUFFER_SIZE);
+    buffer[BUFFER_SIZE] = '\0';
     line = capture_line(buffer);
-    remainder = capture_remainder(buffer);
+    //remainder = capture_remainder(buffer);
     return (line);
 }
 
