@@ -11,8 +11,9 @@
 #include <stdio.h>
 
 //utils
-int	ft_strchr(const char *s, int c);
+int ft_strchr(const char *s, int c);
 char	*ft_substr(char const *s, unsigned int start, size_t len);
+char	*ft_strjoin(char *s1, char *s2);
 
 //get_next_line
 char    *get_next_line(int fd);
