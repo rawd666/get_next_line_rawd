@@ -25,6 +25,8 @@ static char *capture_remainder(char *buffer)
 
     i = ft_strchr(buffer, '\n');
     remainder = NULL;
+    if (i < BUFFER_SIZE - 1)
+        return (remainder);
     if (i >= 0)
     {
         remainder = ft_substr(buffer, i + 1, BUFFER_SIZE - (i + 1));
@@ -55,7 +57,6 @@ char *get_next_line(int fd)
         }
         line = ft_strjoin(line, buffer);
     }
-    //free(remainder);
     //free(buffer);
     return (line);
 }
@@ -67,7 +68,7 @@ int main(){
 
     fd = open("file.txt", O_RDONLY);
     i = 0;
-    while (i < 2)
+    while (i < 3)
     {
         text = get_next_line(fd);
         printf("%s", text);
