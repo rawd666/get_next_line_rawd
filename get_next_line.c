@@ -24,9 +24,9 @@ static char *capture_remainder(char *buffer)
     int i;
 
     i = ft_strchr(buffer, '\n');
-    remainder = NULL;
-    if (i < BUFFER_SIZE - 1)
-        return (remainder);
+    //remainder = NULL;
+    //if (i < BUFFER_SIZE - 1)
+    //    return (remainder);
     if (i >= 0)
     {
         remainder = ft_substr(buffer, i + 1, BUFFER_SIZE - (i + 1));
@@ -38,14 +38,17 @@ char *get_next_line(int fd)
 {
     char *buffer;
     char *line;
-    static char *remainder;
+    static char *remainder = NULL;
 
     buffer = malloc((BUFFER_SIZE + 1) * sizeof(char));
-    line = malloc((BUFFER_SIZE + 1) * sizeof(char));
     if (!buffer)
         return (NULL);
-    if (!line)
-        return (NULL);
+    if (!remainder)
+    {
+        remainder = malloc((BUFFER_SIZE) * sizeof(char));
+        if (!remainder)
+            return (NULL);
+    }
     line = ft_strjoin(remainder, line);
     while (ft_strchr(buffer, '\n') == -1)
     {
@@ -57,7 +60,10 @@ char *get_next_line(int fd)
         }
         line = ft_strjoin(line, buffer);
     }
-    //free(buffer);
+    //if EOF free(remainder);
+    if (read(fd, buffer, BUFFER_SIZE) == 0)
+        free(remainder);
+    free(buffer);
     return (line);
 }
 

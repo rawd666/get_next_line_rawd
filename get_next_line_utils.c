@@ -16,7 +16,7 @@ int	ft_strchr(const char *s, int c)
 	return (-1);
 }
 
-char	*ft_substr(char const *s, unsigned int start, size_t len)
+char	*ft_substr(char *s, unsigned int start, size_t len)
 {
 	char	*substr;
 	size_t	i;
@@ -31,6 +31,7 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 		i++;
 	}
 	substr[i] = '\0';
+	free(s);
 	return (substr);
 }
 
@@ -85,5 +86,7 @@ char	*ft_strjoin(char *s1, char *s2)
 	ft_memcpy(str, s1, size1);
 	ft_memcpy(str + size1, s2, size2 + 1);
 	str[size1 + size2] = '\0';
+	free(s1);
+	free(s2);
 	return (str);
 }
