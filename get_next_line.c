@@ -40,16 +40,11 @@ char *get_next_line(int fd)
     char *line;
     static char *remainder = NULL;
 
+    line = NULL;
+    line = ft_strjoin(remainder, line);
     buffer = malloc((BUFFER_SIZE + 1) * sizeof(char));
     if (!buffer)
         return (NULL);
-    if (!remainder)
-    {
-        remainder = malloc((BUFFER_SIZE) * sizeof(char));
-        if (!remainder)
-            return (NULL);
-    }
-    line = ft_strjoin(remainder, line);
     while (ft_strchr(buffer, '\n') == -1)
     {
         read(fd, buffer, BUFFER_SIZE);
@@ -62,7 +57,10 @@ char *get_next_line(int fd)
     }
     //if EOF free(remainder);
     if (read(fd, buffer, BUFFER_SIZE) == 0)
+    {
         free(remainder);
+        remainder = NULL;
+    }
     free(buffer);
     return (line);
 }

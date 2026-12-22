@@ -47,6 +47,24 @@ size_t	ft_strlen(const char *c)
 	return (i);
 }
 
+/*char	*ft_strdup(const char *s)
+{
+	unsigned int	i;
+	char			*str2;
+
+	str2 = malloc((ft_strlen(s) + 1) * sizeof(char));
+	if (!s || !str2)
+		return (NULL);
+	i = 0;
+	while (s[i] != '\0')
+	{
+		str2[i] = s[i];
+		i++;
+	}
+	str2[i] = '\0';
+	return (str2);
+}*/
+
 void	*ft_memcpy(void *dest, const void *src, size_t n)
 {
 	unsigned char	*x;
