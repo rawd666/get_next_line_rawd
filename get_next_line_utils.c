@@ -31,7 +31,6 @@ char	*ft_substr(char *s, unsigned int start, size_t len)
 		i++;
 	}
 	substr[i] = '\0';
-	free(s);
 	return (substr);
 }
 
