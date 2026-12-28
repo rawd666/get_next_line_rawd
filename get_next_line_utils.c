@@ -105,6 +105,5 @@ char	*ft_strjoin(char *s1, char *s2)
 	ft_memcpy(str + size1, s2, size2 + 1);
 	str[size1 + size2] = '\0';
 	free(s1);
-	free(s2);
 	return (str);
 }

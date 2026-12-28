@@ -38,8 +38,10 @@ char *get_next_line(int fd)
 {
     char *buffer;
     char *line;
+    int bytes;
     static char *remainder = NULL;
 
+    bytes = 1;
     line = NULL;
     line = ft_strjoin(remainder, line);
     buffer = malloc((BUFFER_SIZE + 1) * sizeof(char));
@@ -47,7 +49,7 @@ char *get_next_line(int fd)
         return (NULL);
     while (ft_strchr(buffer, '\n') == -1)
     {
-        read(fd, buffer, BUFFER_SIZE);
+        bytes = read(fd, buffer, BUFFER_SIZE);
         if (ft_strchr(buffer, '\n') >= 0)
         {
             remainder = capture_remainder(buffer);
@@ -56,7 +58,7 @@ char *get_next_line(int fd)
         line = ft_strjoin(line, buffer);
     }
     //if EOF free(remainder);
-    if (read(fd, buffer, BUFFER_SIZE) == 0)
+    if (bytes == 0)
     {
         free(remainder);
         remainder = NULL;
