@@ -4,6 +4,8 @@ int	ft_strchr(const char *s, int c)
 {
 	int		i;
 
+	if (!s)
+		return (-1);
 	i = 0;
 	while (s[i] != '\0')
 	{
@@ -46,25 +48,7 @@ size_t	ft_strlen(const char *c)
 	return (i);
 }
 
-/*char	*ft_strdup(const char *s)
-{
-	unsigned int	i;
-	char			*str2;
-
-	str2 = malloc((ft_strlen(s) + 1) * sizeof(char));
-	if (!s || !str2)
-		return (NULL);
-	i = 0;
-	while (s[i] != '\0')
-	{
-		str2[i] = s[i];
-		i++;
-	}
-	str2[i] = '\0';
-	return (str2);
-}*/
-
-void	*ft_memcpy(void *dest, const void *src, size_t n)
+static void	*ft_memcpy(void *dest, const void *src, size_t n)
 {
 	unsigned char	*x;
 	unsigned char	*y;
@@ -89,19 +73,19 @@ char	*ft_strjoin(char *s1, char *s2)
 	int		size1;
 	int		size2;
 
-	if (!s1)
-		return (s2);
 	if (!s1 && !s2)
 		return (NULL);
-	if (!s2)
-		return (s1);
-	size1 = ft_strlen((char *)s1);
-	size2 = ft_strlen((char *)s2);
+	size1 = 0;
+	if (s1)
+		size1 = ft_strlen((char *)s1);
+	size2 = 0;
+	if (s2)
+		size2 = ft_strlen((char *)s2);
 	str = malloc((size1 + size2 + 1) * sizeof(char));
 	if (!str)
 		return (NULL);
 	ft_memcpy(str, s1, size1);
-	ft_memcpy(str + size1, s2, size2 + 1);
+	ft_memcpy(str + size1, s2, size2);
 	str[size1 + size2] = '\0';
 	free(s1);
 	return (str);
