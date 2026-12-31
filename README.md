@@ -36,16 +36,17 @@ The main challenge is that `read` knows nothing about lines. It returns a fixed 
 ### Compile and run
 
 ```bash
-cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 main.c get_next_line.c get_next_line_utils.c -o gnl
-./gnl
+cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 main.c get_next_line.c get_next_line_utils.c
+./a.out
 ```
 
-The test program reads `file.txt` from the current directory. `BUFFER_SIZE` is the number of bytes requested by each `read`. Without the `-D` option, it defaults to 3.
+The test program reads any file given to the file descriptor. `BUFFER_SIZE` is the number of bytes requested by each `read`. Without the `-D` option, it defaults to 42.
 
 ### Use it in a project
 
 Include `get_next_line.h`, and compile `get_next_line.c` and `get_next_line_utils.c` with your own files:
 
+You may add main.c
 ```c
 #include "get_next_line.h"
 
@@ -70,8 +71,8 @@ int	main(void)
 ### Check for memory errors
 
 ```bash
-cc -g -D BUFFER_SIZE=42 main.c get_next_line.c get_next_line_utils.c -o gnl
-valgrind --leak-check=full --show-leak-kinds=all ./gnl
+cc -g -D BUFFER_SIZE=42 main.c get_next_line.c get_next_line_utils.c
+valgrind --leak-check=full ./a.out
 ```
 
 Different buffer sizes test different cases: `1` needs many reads per line, while `10000` can read several lines at once.
@@ -97,13 +98,13 @@ Each call follows these steps:
 
 ### Example
 
-With `BUFFER_SIZE` = 3 and a file containing `imi\nlkdhf\nykfkhf`:
+With `BUFFER_SIZE` = 3 and a file containing `eat\nslimy\npizzas`:
 
 | Call | `line` starts as | Reads | `line` before the split | Returned | New `remainder` |
 |---|---|---|---|---|---|
-| 1 | `NULL` | `imi`, `\nlk` | `imi\nlk` | `imi\n` | `lk` |
-| 2 | `lk` | `dhf`, `\nyk` | `lkdhf\nyk` | `lkdhf\n` | `yk` |
-| 3 | `yk` | `fkh`, `f` | `ykfkhf` | `ykfkhf` | `NULL` |
+| 1 | `NULL` | `eat`, `\nsl` | `eat\nsl` | `eat\n` | `sl` |
+| 2 | `sl` | `imy`, `\npi` | `slimy\npi` | `slimy\n` | `pi` |
+| 3 | `pi` | `zza`, `s` | `pizzas` | `pizzas` | `NULL` |
 | 4 | `NULL` | nothing | `NULL` | `NULL` | `NULL` |
 
 ### Why this approach
@@ -130,11 +131,14 @@ Each block has one owner at a time, which prevents both leaks and double frees:
 
 `get_remainder` takes a `char **` because it has to change which block `line` points to in `get_next_line`, not just read it.
 
-### Trade-offs
-
-- **Repeated copying.** Every join copies the text collected so far, so a very long line is slow with a very small `BUFFER_SIZE`. A linked list of chunks would avoid this, but needs more code and more allocations to manage. A larger `BUFFER_SIZE` reduces the number of joins.
-- **One file at a time.** There is a single `remainder`, so alternating between several file descriptors would mix up their contents. Each file should be read to the end before starting another.
-
 ## Resources
 
+[Medium - Guide on reading a full file](https://medium.com/@lannur-s/gnl-c3cff1ee552b)
+
+[Medium - Fishing for Lines - Memory Allocation](https://medium.com/@lannur-s/42-get-next-line-guide-string-approach-chapter-3-understanding-the-subject-5101454806ce)
+
+[The Valgrind Quick Start Guide](https://valgrind.org/docs/manual/quick-start.html)
+
 ### AI Usage
+
+AI was not used for creation, writing, or editing any code during this project. AI was only used to help write out the README, and for learning purposes when any idea was unclear and needed explanation, and for debugging in unfound leak cases, after valgrind and all other options were exhausted.
